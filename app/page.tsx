@@ -1,65 +1,82 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, useState } from "react";
 
 export default function Home() {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [mouse, setMouse] = useState({ x: 0, y: 0 });
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="flex min-h-screen">
+      <section
+        ref={stageRef}
+        onMouseMove={(e) => {
+          if (!stageRef.current) return;
+          const rect = stageRef.current.getBoundingClientRect();
+          setMouse({
+            x: e.clientX - rect.left,
+            y: e.clientY - rect.top,
+          });
+        }}
+        className="relative flex w-1/2 items-center justify-center bg-gradient-to-br from-gray-500 to-gray-700"
+      >
+        <div className="absolute left-6 top-6 text-2xl font-bold text-white">
+          智能停车管理系统
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <div className="relative h-[520px] w-[520px]">
+          {/* 紫色高个 */}
+          <div className="absolute left-[150px] top-[40px] h-[340px] w-[150px] rotate-[8deg] rounded-[28px] bg-[#5B2EFF]">
+            <div className="absolute left-[52px] top-[58px] h-5 w-5 rounded-full bg-white" />
+            <div className="absolute right-[52px] top-[58px] h-5 w-5 rounded-full bg-white" />
+            <div className="absolute left-[58px] top-[64px] h-2 w-2 rounded-full bg-black" />
+            <div className="absolute right-[58px] top-[64px] h-2 w-2 rounded-full bg-black" />
+          </div>
+
+          {/* 黑色中间 */}
+          <div className="absolute left-[250px] top-[170px] h-[320px] w-[120px] rounded-[18px] bg-[#222222]">
+            <div className="absolute left-[34px] top-[42px] h-6 w-6 rounded-full bg-white" />
+            <div className="absolute right-[34px] top-[42px] h-6 w-6 rounded-full bg-white" />
+            <div className="absolute left-[41px] top-[49px] h-3 w-3 rounded-full bg-black" />
+            <div className="absolute right-[41px] top-[49px] h-3 w-3 rounded-full bg-black" />
+          </div>
+
+          {/* 黄色右侧 */}
+          <div className="absolute left-[320px] top-[280px] h-[210px] w-[160px] rounded-t-[90px] rounded-b-none bg-[#DCCF4B]">
+            <div className="absolute left-[42px] top-[36px] h-5 w-5 rounded-full bg-[#2A2A2A]" />
+            <div className="absolute right-[42px] top-[36px] h-5 w-5 rounded-full bg-[#2A2A2A]" />
+            <div className="absolute left-[36px] top-[98px] h-[5px] w-[88px] rounded-full bg-[#2A2A2A]" />
+          </div>
+
+          {/* 橙色左下 */}
+          <div className="absolute left-[40px] top-[310px] h-[180px] w-[220px] rounded-t-[120px] rounded-b-none bg-[#F29062]">
+            <div className="absolute left-[72px] top-[92px] h-5 w-5 rounded-full bg-[#2A2A2A]" />
+            <div className="absolute right-[72px] top-[92px] h-5 w-5 rounded-full bg-[#2A2A2A]" />
+          </div>
+        </div>
+      </section>
+
+      <section className="flex w-1/2 items-center justify-center bg-[#f5f5f5]">
+        <div className="w-[420px] rounded-2xl bg-white p-10 shadow-sm">
+          <h1 className="text-center text-4xl font-bold text-black">系统登录</h1>
+          <p className="mt-4 text-center text-gray-500">使用您的管理员账号继续</p>
+
+          <div className="mt-10 space-y-5">
+            <input
+              type="text"
+              placeholder="请输入账号"
+              className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 text-lg outline-none"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <input
+              type="password"
+              placeholder="请输入密码"
+              className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 text-lg outline-none"
+            />
+            <button className="w-full rounded-xl bg-black py-4 text-xl font-semibold text-white">
+              登录
+            </button>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
