@@ -1,22 +1,39 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMouse({
+        x: e.clientX,
+        y: e.clientY,
+      });
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, []);
+  const rect = stageRef.current?.getBoundingClientRect();
+
+  const centerX = rect ? rect.left + rect.width / 2 : 0;
+  const centerY = rect ? rect.top + rect.height / 2 : 0;
+
+  const rawOffsetX = (mouse.x - centerX) / 120;
+  const rawOffsetY = (mouse.y - centerY) / 120;
+
+  const pupilOffsetX = Math.max(-4, Math.min(4, rawOffsetX));
+  const pupilOffsetY = Math.max(-4, Math.min(4, rawOffsetY));
+
   return (
     <main className="flex min-h-screen">
       <section
         ref={stageRef}
-        onMouseMove={(e) => {
-          if (!stageRef.current) return;
-          const rect = stageRef.current.getBoundingClientRect();
-          setMouse({
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top,
-          });
-        }}
         className="relative flex w-1/2 items-center justify-center bg-gradient-to-br from-gray-500 to-gray-700"
       >
         <div className="absolute left-6 top-6 text-2xl font-bold text-white">
@@ -28,29 +45,69 @@ export default function Home() {
           <div className="absolute left-[150px] top-[40px] h-[340px] w-[150px] rotate-[8deg] rounded-[28px] bg-[#5B2EFF]">
             <div className="absolute left-[52px] top-[58px] h-5 w-5 rounded-full bg-white" />
             <div className="absolute right-[52px] top-[58px] h-5 w-5 rounded-full bg-white" />
-            <div className="absolute left-[58px] top-[64px] h-2 w-2 rounded-full bg-black" />
-            <div className="absolute right-[58px] top-[64px] h-2 w-2 rounded-full bg-black" />
+            <div
+              className="absolute left-[58px] top-[64px] h-2 w-2 rounded-full bg-black"
+              style={{
+                transform: `translate(${pupilOffsetX}px, ${pupilOffsetY}px)`,
+              }}
+            />
+            <div
+              className="absolute right-[58px] top-[64px] h-2 w-2 rounded-full bg-black"
+              style={{
+                transform: `translate(${pupilOffsetX}px, ${pupilOffsetY}px)`,
+              }}
+            />
           </div>
 
           {/* 黑色中间 */}
           <div className="absolute left-[250px] top-[170px] h-[320px] w-[120px] rounded-[18px] bg-[#222222]">
             <div className="absolute left-[34px] top-[42px] h-6 w-6 rounded-full bg-white" />
             <div className="absolute right-[34px] top-[42px] h-6 w-6 rounded-full bg-white" />
-            <div className="absolute left-[41px] top-[49px] h-3 w-3 rounded-full bg-black" />
-            <div className="absolute right-[41px] top-[49px] h-3 w-3 rounded-full bg-black" />
+            <div
+              className="absolute left-[41px] top-[49px] h-3 w-3 rounded-full bg-black"
+              style={{
+                transform: `translate(${pupilOffsetX}px, ${pupilOffsetY}px)`,
+              }}
+            />
+            <div
+              className="absolute right-[41px] top-[49px] h-3 w-3 rounded-full bg-black"
+              style={{
+                transform: `translate(${pupilOffsetX}px, ${pupilOffsetY}px)`,
+              }}
+            />
           </div>
 
           {/* 黄色右侧 */}
           <div className="absolute left-[320px] top-[280px] h-[210px] w-[160px] rounded-t-[90px] rounded-b-none bg-[#DCCF4B]">
-            <div className="absolute left-[42px] top-[36px] h-5 w-5 rounded-full bg-[#2A2A2A]" />
-            <div className="absolute right-[42px] top-[36px] h-5 w-5 rounded-full bg-[#2A2A2A]" />
+            <div
+              className="absolute left-[42px] top-[36px] h-5 w-5 rounded-full bg-[#2A2A2A]"
+              style={{
+                transform: `translate(${pupilOffsetX}px, ${pupilOffsetY}px)`,
+              }}
+            />
+            <div
+              className="absolute right-[42px] top-[36px] h-5 w-5 rounded-full bg-[#2A2A2A]"
+              style={{
+                transform: `translate(${pupilOffsetX}px, ${pupilOffsetY}px)`,
+              }}
+            />
             <div className="absolute left-[36px] top-[98px] h-[5px] w-[88px] rounded-full bg-[#2A2A2A]" />
           </div>
 
           {/* 橙色左下 */}
           <div className="absolute left-[40px] top-[310px] h-[180px] w-[220px] rounded-t-[120px] rounded-b-none bg-[#F29062]">
-            <div className="absolute left-[72px] top-[92px] h-5 w-5 rounded-full bg-[#2A2A2A]" />
-            <div className="absolute right-[72px] top-[92px] h-5 w-5 rounded-full bg-[#2A2A2A]" />
+          <div
+            className="absolute left-[72px] top-[92px] h-5 w-5 rounded-full bg-[#2A2A2A]"
+            style={{
+              transform: `translate(${pupilOffsetX}px, ${pupilOffsetY}px)`,
+            }}
+          />
+          <div
+            className="absolute right-[72px] top-[92px] h-5 w-5 rounded-full bg-[#2A2A2A]"
+            style={{
+              transform: `translate(${pupilOffsetX}px, ${pupilOffsetY}px)`,
+            }}
+          />
           </div>
         </div>
       </section>
